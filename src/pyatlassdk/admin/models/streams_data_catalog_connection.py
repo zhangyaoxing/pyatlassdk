@@ -1,0 +1,9 @@
+"""Generated model for StreamsDataCatalogConnection. Do not edit manually."""
+
+from __future__ import annotations
+
+from typing import TypeAlias
+from pyatlassdk.admin.models.streams_databricks_unity_catalog_connection import StreamsDatabricksUnityCatalogConnection
+from pyatlassdk.admin.models.streams_snowflake_horizon_catalog_connection import StreamsSnowflakeHorizonCatalogConnection
+
+StreamsDataCatalogConnection: TypeAlias = StreamsDatabricksUnityCatalogConnection | StreamsSnowflakeHorizonCatalogConnection

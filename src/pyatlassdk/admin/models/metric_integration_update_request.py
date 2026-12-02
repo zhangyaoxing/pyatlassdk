@@ -17,6 +17,6 @@ class MetricIntegrationUpdateRequest(BaseModel):
     endpoint: str = Field(description="OpenTelemetry collector endpoint URL. Must use HTTPS.")
     headers: list[Header] | None = Field(default=None, description="HTTP headers for authentication and configuration. Total size limit 2KB. Required when `authType` is `HEADER`.")
     integration_type: Annotated[Literal["OTEL"], BeforeValidator(upper_case)] = Field(alias="integrationType", description="Type of metric integration. Identifies which protocol will be used for the integration. This value cannot be modified after the integration is created.")
-    metric_selection: list[Annotated[Literal["ATLAS_STREAM_PROCESSING", "MONGODB_METRICS", "HARDWARE_METRICS"], BeforeValidator(upper_case)]] = Field(alias="metricSelection", description="Array of metric categories to export. Determines which types of metrics are sent to the integration.")
+    metric_selection: list[Annotated[Literal["ATLAS_STREAM_PROCESSING", "MONGODB_METRICS", "HARDWARE_METRICS", "DB_STATS", "QUERY_SHAPE_INSIGHTS", "SEARCH_METRICS", "SHARDING_METRICS"], BeforeValidator(upper_case)]] = Field(alias="metricSelection", description="Array of metric categories to export. Determines which types of metrics are sent to the integration.")
     oauth: OAuthConfigRequest | None = None
     provider_type: Annotated[Literal["CUSTOM", "DATADOG", "DYNATRACE", "NEW_RELIC"], BeforeValidator(upper_case)] = Field(alias="providerType", description="The provider type for the metric integration. Identifies the third-party service provider.")

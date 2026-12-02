@@ -16,6 +16,7 @@ from pyatlassdk.admin.models.org_associated_invoice_response import OrgAssociate
 from pyatlassdk.admin.models.paginated_api_invoice_metadata_view import PaginatedApiInvoiceMetadataView
 from pyatlassdk.admin.models.paginated_api_invoice_view import PaginatedApiInvoiceView
 from pyatlassdk.admin.models.paginated_api_sku_view import PaginatedApiSKUView
+from pyatlassdk.admin.models.paginated_api_sku_service_view import PaginatedApiSkuServiceView
 from pyatlassdk.admin.models.paginated_invoice_report_view import PaginatedInvoiceReportView
 from pyatlassdk.admin.models.paginated_public_api_usage_details_line_item_view import PaginatedPublicApiUsageDetailsLineItemView
 from pyatlassdk.admin.models.sku_response import SkuResponse
@@ -556,6 +557,56 @@ class Invoices:
             method="GET",
             path=path,
             response_model=InvoiceReportResponse,
+            accept="application/vnd.atlas.2025-03-12+json",
+        )
+
+    def list_sku_services(
+        self,
+        *,
+        envelope: bool | None = None,
+        include_count: bool | None = None,
+        items_per_page: int | None = None,
+        page_num: int | None = None,
+        pretty: bool | None = None,
+    ) -> PaginatedApiSkuServiceView:
+        """
+        Return All Stock Keeping Unit Services
+
+        Returns all launched SKU services. SKU services are the customer-facing categories that
+        SKUs are grouped under on MongoDB invoices.
+
+        Args:
+            envelope: Flag that indicates whether Application wraps the response in an
+                `envelope` JSON object. Some API clients cannot access the HTTP response headers
+                or status code. To remediate this, set envelope=true in the query. Endpoints
+                that return a list of results use the results object as an envelope. Application
+                adds the status parameter to the response body.
+            include_count: Flag that indicates whether MongoDB Cloud calculates the total number
+                of items for the response. When set to `false`, MongoDB Cloud may skip an
+                additional count operation. The response may still include `totalCount` when the
+                count is available without additional calculation.
+            items_per_page: Number of items that the response returns per page.
+            page_num: Number of the page that displays the current set of the total objects that
+                the response returns.
+            pretty: Flag that indicates whether the response body should be in the prettyprint
+                format.
+
+        Reference:
+            https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-listskuservices
+        """
+        path = "/skuServices"
+        params = {
+            "envelope": envelope,
+            "includeCount": include_count,
+            "itemsPerPage": items_per_page,
+            "pageNum": page_num,
+            "pretty": pretty,
+        }
+        return self._client.request(
+            method="GET",
+            path=path,
+            params=params,
+            response_model=PaginatedApiSkuServiceView,
             accept="application/vnd.atlas.2025-03-12+json",
         )
 

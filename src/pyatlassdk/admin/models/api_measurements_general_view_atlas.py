@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Annotated, Literal
 from datetime import datetime
 from pyatlassdk.admin._enums import upper_case
+from pyatlassdk.admin.models.api_cluster_scale_view_atlas import ApiClusterScaleViewAtlas
 from pyatlassdk.admin.models.link_atlas import LinkAtlas
 from pyatlassdk.admin.models.metrics_measurement_atlas import MetricsMeasurementAtlas
 
@@ -20,6 +21,9 @@ class ApiMeasurementsGeneralViewAtlas(BaseModel):
     host_id: str | None = Field(default=None, alias="hostId", description="Combination of hostname and Internet Assigned Numbers Authority (IANA) port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (`mongod` or `mongos`). The port must be the IANA port on which the MongoDB process listens for requests.")
     links: list[LinkAtlas] | None = Field(default=None, description="List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships.")
     measurements: list[MetricsMeasurementAtlas] | None = Field(default=None, description="List that contains measurements and their data points.")
+    message: str | None = Field(default=None, description="Explanation of measurement availability limitations on the current tier.")
     partition_name: str | None = Field(default=None, alias="partitionName", description="Human-readable label of the disk or partition to which the measurements apply.")
     process_id: str | None = Field(default=None, alias="processId", description="Combination of hostname and Internet Assigned Numbers Authority (IANA) port that serves the MongoDB process. The host must be the hostname, fully qualified domain name (FQDN), or Internet Protocol address (IPv4 or IPv6) of the host that runs the MongoDB process (`mongod` or `mongos`). The port must be the IANA port on which the MongoDB process listens for requests.")
+    scale: ApiClusterScaleViewAtlas | None = None
     start: datetime | None = Field(default=None, description="Date and time that specifies when to start retrieving measurements. If you set **start**, you must set **end**. You can't set this parameter and **period** in the same request. This parameter expresses its value in the ISO 8601 timestamp format in UTC.")
+    warning_message: str | None = Field(default=None, alias="warningMessage", description="Explanation of why the response contains no measurement data points, when applicable.")

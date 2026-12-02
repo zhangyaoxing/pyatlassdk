@@ -44,6 +44,7 @@ from pyatlassdk.admin.resources.programmatic_api_keys import ProgrammaticAPIKeys
 from pyatlassdk.admin.resources.project_ip_access_list import ProjectIPAccessList
 from pyatlassdk.admin.resources.projects import Projects
 from pyatlassdk.admin.resources.push_based_log_export import PushBasedLogExport
+from pyatlassdk.admin.resources.query_sampling import QuerySampling
 from pyatlassdk.admin.resources.query_shape_insights import QueryShapeInsights
 from pyatlassdk.admin.resources.rate_limiting import RateLimiting
 from pyatlassdk.admin.resources.remote_mcp_configurations import RemoteMCPConfigurations
@@ -53,6 +54,9 @@ from pyatlassdk.admin.resources.root import Root
 from pyatlassdk.admin.resources.serverless_instances import ServerlessInstances
 from pyatlassdk.admin.resources.serverless_private_endpoints import ServerlessPrivateEndpoints
 from pyatlassdk.admin.resources.service_accounts import ServiceAccounts
+from pyatlassdk.admin.resources.shard_key_analyzer import ShardKeyAnalyzer
+from pyatlassdk.admin.resources.sharding_insights import ShardingInsights
+from pyatlassdk.admin.resources.sharding_recommendations import ShardingRecommendations
 from pyatlassdk.admin.resources.streams import Streams
 from pyatlassdk.admin.resources.teams import Teams
 from pyatlassdk.admin.resources.third_party_integrations import ThirdPartyIntegrations
@@ -101,6 +105,7 @@ __all__ = [
     'ProjectIPAccessList',
     'Projects',
     'PushBasedLogExport',
+    'QuerySampling',
     'QueryShapeInsights',
     'RateLimiting',
     'RemoteMCPConfigurations',
@@ -110,6 +115,9 @@ __all__ = [
     'ServerlessInstances',
     'ServerlessPrivateEndpoints',
     'ServiceAccounts',
+    'ShardKeyAnalyzer',
+    'ShardingInsights',
+    'ShardingRecommendations',
     'Streams',
     'Teams',
     'ThirdPartyIntegrations',

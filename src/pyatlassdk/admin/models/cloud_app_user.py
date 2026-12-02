@@ -13,7 +13,7 @@ class CloudAppUser(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="allow")
     country: str = Field(description="Two alphabet characters that identifies MongoDB Cloud user's geographic location. This parameter uses the ISO 3166-1a2 code format.")
     created_at: datetime | None = Field(default=None, alias="createdAt", description="Date and time when the current account is created. This value is in the ISO 8601 timestamp format in UTC.")
-    email_address: str = Field(alias="emailAddress", description="Email address that belongs to the MongoDB Cloud user.")
+    email_address: str = Field(alias="emailAddress", description="Deprecated: Email address that belongs to the MongoDB Cloud user.")
     first_name: str = Field(alias="firstName", description="First or given name that belongs to the MongoDB Cloud user.")
     id: str | None = Field(default=None, description="Unique 24-hexadecimal digit string that identifies the MongoDB Cloud user.")
     last_auth: datetime | None = Field(default=None, alias="lastAuth", description="Date and time when the current account last authenticated. This value is in the ISO 8601 timestamp format in UTC.")

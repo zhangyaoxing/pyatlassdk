@@ -1,0 +1,10 @@
+"""Generated model for ShardingRecommendation. Do not edit manually."""
+
+from __future__ import annotations
+
+from typing import TypeAlias
+from pyatlassdk.admin.models.sharding_recommendation_add_shards import ShardingRecommendationAddShards
+from pyatlassdk.admin.models.sharding_recommendation_shard_cluster import ShardingRecommendationShardCluster
+from pyatlassdk.admin.models.sharding_recommendation_shard_collection import ShardingRecommendationShardCollection
+
+ShardingRecommendation: TypeAlias = ShardingRecommendationAddShards | ShardingRecommendationShardCollection | ShardingRecommendationShardCluster

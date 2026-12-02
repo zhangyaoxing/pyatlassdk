@@ -53,6 +53,7 @@ from pyatlassdk.admin.resources.programmatic_api_keys import ProgrammaticAPIKeys
 from pyatlassdk.admin.resources.project_ip_access_list import ProjectIPAccessList
 from pyatlassdk.admin.resources.projects import Projects
 from pyatlassdk.admin.resources.push_based_log_export import PushBasedLogExport
+from pyatlassdk.admin.resources.query_sampling import QuerySampling
 from pyatlassdk.admin.resources.query_shape_insights import QueryShapeInsights
 from pyatlassdk.admin.resources.rate_limiting import RateLimiting
 from pyatlassdk.admin.resources.remote_mcp_configurations import RemoteMCPConfigurations
@@ -62,6 +63,9 @@ from pyatlassdk.admin.resources.root import Root
 from pyatlassdk.admin.resources.serverless_instances import ServerlessInstances
 from pyatlassdk.admin.resources.serverless_private_endpoints import ServerlessPrivateEndpoints
 from pyatlassdk.admin.resources.service_accounts import ServiceAccounts
+from pyatlassdk.admin.resources.shard_key_analyzer import ShardKeyAnalyzer
+from pyatlassdk.admin.resources.sharding_insights import ShardingInsights
+from pyatlassdk.admin.resources.sharding_recommendations import ShardingRecommendations
 from pyatlassdk.admin.resources.streams import Streams
 from pyatlassdk.admin.resources.teams import Teams
 from pyatlassdk.admin.resources.third_party_integrations import ThirdPartyIntegrations
@@ -214,6 +218,7 @@ class AtlasAdminClient:
         self.project_ip_access_list = ProjectIPAccessList(self)
         self.projects = Projects(self)
         self.push_based_log_export = PushBasedLogExport(self)
+        self.query_sampling = QuerySampling(self)
         self.query_shape_insights = QueryShapeInsights(self)
         self.rate_limiting = RateLimiting(self)
         self.remote_mcp_configurations = RemoteMCPConfigurations(self)
@@ -223,6 +228,9 @@ class AtlasAdminClient:
         self.serverless_instances = ServerlessInstances(self)
         self.serverless_private_endpoints = ServerlessPrivateEndpoints(self)
         self.service_accounts = ServiceAccounts(self)
+        self.shard_key_analyzer = ShardKeyAnalyzer(self)
+        self.sharding_insights = ShardingInsights(self)
+        self.sharding_recommendations = ShardingRecommendations(self)
         self.streams = Streams(self)
         self.teams = Teams(self)
         self.third_party_integrations = ThirdPartyIntegrations(self)

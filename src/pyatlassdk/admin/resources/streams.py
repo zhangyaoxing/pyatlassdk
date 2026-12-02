@@ -1913,8 +1913,7 @@ class Streams:
         """
         Create One Workspace Private Endpoint for Atlas Stream Processing
 
-        Registers one customer VPC endpoint for Atlas Stream Processing in the specified
-        project.
+        Registers one VPC endpoint for Atlas Stream Processing in the specified project.
 
         Args:
             group_id: Unique 24-hexadecimal digit string that identifies your project. Use the
@@ -1930,7 +1929,7 @@ class Streams:
                 adds the status parameter to the response body.
             pretty: Flag that indicates whether the response body should be in the prettyprint
                 format.
-            body: Customer VPC endpoint to register for Atlas Stream Processing.
+            body: VPC endpoint to register for Atlas Stream Processing.
 
         Reference:
             https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/operation/operation-creategroupstreamsworkspaceprivateendpoint
@@ -1964,7 +1963,7 @@ class Streams:
         project.
 
         Args:
-            endpoint_id: Unique identifier of the customer's VPC endpoint.
+            endpoint_id: Unique identifier of your VPC endpoint.
             group_id: Unique 24-hexadecimal digit string that identifies your project. Use the
                 [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all
                 projects to which the authenticated user has access. **NOTE**: Groups and
@@ -2006,7 +2005,7 @@ class Streams:
         project.
 
         Args:
-            endpoint_id: Unique identifier of the customer's VPC endpoint.
+            endpoint_id: Unique identifier of your VPC endpoint.
             group_id: Unique 24-hexadecimal digit string that identifies your project. Use the
                 [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all
                 projects to which the authenticated user has access. **NOTE**: Groups and

@@ -19,5 +19,5 @@ class ApiSearchDeploymentResponseView(BaseModel):
     encryption_at_rest_provider: Annotated[Literal["NONE", "AWS", "AZURE", "GCP"], BeforeValidator(upper_case)] | None = Field(default=None, alias="encryptionAtRestProvider", description="Cloud service provider that manages your customer keys to provide an additional layer of Encryption At Rest for the cluster.")
     group_id: str | None = Field(default=None, alias="groupId", description="Unique 24-hexadecimal character string that identifies the project.")
     id: str | None = Field(default=None, description="Unique 24-hexadecimal digit string that identifies the search deployment.")
-    specs: list[ApiSearchDeploymentSpecView] | None = Field(default=None, description="Deprecated. `specs` will be removed in a future release. We strongly recommend that you use `effectiveSpecs` instead.")
+    specs: list[ApiSearchDeploymentSpecView] | None = Field(default=None, description="Deprecated: `specs` will be removed in a future release. We strongly recommend that you use `effectiveSpecs` instead.")
     state_name: Annotated[Literal["IDLE", "PAUSED", "UPDATING"], BeforeValidator(upper_case)] | None = Field(default=None, alias="stateName", description="Human-readable label that indicates the current operating condition of this search deployment.")

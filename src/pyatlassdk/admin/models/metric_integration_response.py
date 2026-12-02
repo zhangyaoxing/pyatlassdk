@@ -18,6 +18,6 @@ class MetricIntegrationResponse(BaseModel):
     headers_redacted: list[RedactedHeader] | None = Field(default=None, alias="headersRedacted", description="HTTP headers for authentication and configuration. Values are redacted and never returned in plaintext.")
     integration_type: Annotated[Literal["OTEL"], BeforeValidator(upper_case)] = Field(alias="integrationType", description="Type of metric integration. Identifies which protocol will be used for the integration.")
     metric_integration_id: str = Field(alias="metricIntegrationId", description="Unique identifier of the metric integration configuration.")
-    metric_selection: list[Annotated[Literal["ATLAS_STREAM_PROCESSING", "MONGODB_METRICS", "HARDWARE_METRICS"], BeforeValidator(upper_case)]] = Field(alias="metricSelection", description="Array of metric categories to export. Determines which types of metrics are sent to the integration.")
+    metric_selection: list[Annotated[Literal["ATLAS_STREAM_PROCESSING", "MONGODB_METRICS", "HARDWARE_METRICS", "DB_STATS", "QUERY_SHAPE_INSIGHTS", "SEARCH_METRICS", "SHARDING_METRICS"], BeforeValidator(upper_case)]] = Field(alias="metricSelection", description="Array of metric categories to export. Determines which types of metrics are sent to the integration.")
     oauth: OAuthConfigResponse | None = None
     provider_type: Annotated[Literal["CUSTOM", "DATADOG", "DYNATRACE", "NEW_RELIC"], BeforeValidator(upper_case)] = Field(alias="providerType", description="The provider type for the metric integration. Identifies the third-party service provider.")
